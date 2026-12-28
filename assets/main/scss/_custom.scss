@@ -1,0 +1,106 @@
+// Site styles. Loaded last, so rules here win over the theme.
+
+// ---------------------------------------------------------------- Typography
+// EB Garamond carries over from the previous site. License: static/fonts/OFL.txt
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/fonts/eb-garamond-v9-latin-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.navbar-brand,
+.post-title,
+.taxonomy-title,
+.profile-name,
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 400;
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+}
+
+h1.post-title {
+  font-size: calc(1.6rem + 1.2vw);
+  line-height: 1.15;
+}
+
+h2.post-title {
+  font-size: 1.75rem !important; // the theme's .fs-4 utility is !important
+}
+
+.profile-name {
+  font-size: 1.4rem !important; // same, for .fs-lg
+}
+
+.post-content {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+
+  // The theme only colors links on hover, which hides them in running text.
+  p a,
+  li a:not(.btn) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+// ------------------------------------------------------------------ Tweaks
+
+// Highlighted code lines: the theme's pale yellow hides the light code text.
+.chroma .hl {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+// Search results: the fuzzy matcher highlights stray letters, so show plain text.
+.search-results [data-markjs] {
+  color: inherit !important; // beats the .text-primary utility
+}
+
+// Related posts without a cover image: a plain tile instead of blurred "NO IMAGE" text.
+.post-card-default-img {
+  filter: none;
+  font-size: 0;
+}
+
+// ----------------------------------------------------------------- Dark mode
+// The accent is near-black, so dark mode needs a light one to stay readable.
+
+[data-palette='blue-gray'][data-bs-theme='dark'] {
+  --#{$prefix}primary: #dfe3e8;
+  --#{$prefix}primary-rgb: 223, 227, 232 !important;
+  --#{$prefix}primary-text: #dfe3e8 !important;
+  --#{$prefix}on-primary: #15181b;
+  --#{$prefix}on-primary-rgb: 21, 24, 27;
+  --#{$prefix}accent-bg: #dfe3e8 !important;
+  --#{$prefix}accent-color: #15181b !important;
+  --#{$prefix}accent-border: #dfe3e8 !important;
+  --#{$prefix}shadow-rgb: 0, 0, 0; // the theme's white shadows glow
+
+  .btn-primary,
+  .btn-outline-primary {
+    --#{$prefix}btn-border-color: #8b949e;
+    --#{$prefix}btn-hover-color: #15181b;
+    --#{$prefix}btn-hover-bg: #dfe3e8;
+    --#{$prefix}btn-hover-border-color: #dfe3e8;
+    --#{$prefix}btn-active-color: #15181b;
+    --#{$prefix}btn-active-bg: #dfe3e8;
+    --#{$prefix}btn-active-border-color: #dfe3e8;
+  }
+
+  .btn-primary {
+    --#{$prefix}btn-color: #15181b;
+    --#{$prefix}btn-bg: #dfe3e8;
+  }
+
+  .btn-outline-primary {
+    --#{$prefix}btn-color: #dfe3e8;
+  }
+}

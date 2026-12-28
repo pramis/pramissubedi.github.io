@@ -1,32 +1,16 @@
-# Jekyll
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
+# Hugo
+/public/
+/resources/
+/hugo_stats.json
+.hugo_build.lock
+/assets/jsconfig.json
 
-# Bundler
-vendor/
-.bundle/
-Gemfile.lock
+# Node
+node_modules/
 
-# macOS
+# OS and editors
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
-
-# IDE
 .vscode/
 .idea/
-
-# Logs
 *.log
-
-# Runtime data
-pids
-*.pid
-*.seed
-*.pid.lock

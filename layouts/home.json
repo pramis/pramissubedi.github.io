@@ -1,0 +1,10 @@
+{{- /* Preserve the old JSON Feed URL, item IDs and 15-post limit. */ -}}
+{{- $items := slice -}}
+{{- range first 15 (where site.RegularPages "Section" "in" site.MainSections) -}}
+  {{- $items = $items | append (dict
+    "id" (crypto.SHA1 .Permalink) "url" .Permalink "title" .Title
+    "date_published" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "content_html" .Content "content_text" .Plain) -}}
+{{- end -}}
+{{- dict "version" "https://jsonfeed.org/version/1" "title" site.Title
+  "home_page_url" site.Home.Permalink "feed_url" (.OutputFormats.Get "JSON").Permalink "items" $items | jsonify -}}

@@ -1,0 +1,20 @@
+{
+  "name": "pramis.org",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "new": "node scripts/new.mjs posts",
+    "new:doc": "node scripts/new.mjs docs",
+    "dev": "hugo server --buildDrafts --buildFuture --navigateToChanged",
+    "build": "hugo --minify --gc --cleanDestinationDir --panicOnWarning"
+  },
+  "devDependencies": {
+    "hugo-extended": "0.155.3"
+  },
+  "allowScripts": {
+    "hugo-extended@0.155.3": true
+  }
+}

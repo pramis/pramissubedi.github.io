@@ -1,0 +1,8 @@
+// Overrides for Bootstrap and theme SCSS variables. Loaded before both.
+// Reference: https://hbs.razonyang.com/v1/en/docs/advanced/scss-variables/
+
+// The site's accent. `palette = "blue gray"` in hugo.toml selects it.
+$palette-blue-gray: #1f2328;
+
+$body-bg-dark: #0f1114;
+$surface-bg-dark: #181b1f;
