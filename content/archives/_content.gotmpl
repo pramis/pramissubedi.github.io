@@ -1,0 +1,4 @@
+{{- /* Creates a page per year (/archives/2025/, ...) so no one has to add one each January. */ -}}
+{{- range seq 2025 now.Year }}
+  {{- $.AddPage (dict "kind" "section" "path" (string .) "title" (string .)) }}
+{{- end }}
