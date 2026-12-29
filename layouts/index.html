@@ -1,0 +1,17 @@
+{{- /* Home page: an introduction, then the posts. Text comes from hugo.toml. */ -}}
+{{ define "content" }}
+<div class="col-xxl-12">
+  {{- if eq .Paginator.PageNumber 1 }}
+  <section class="intro">
+    <h1>{{ site.Params.description }}</h1>
+    <p>
+      {{ site.Params.author.bio }}
+      {{- with site.GetPage "/about" }} <a href="{{ .RelPermalink }}">More about me</a>{{ end }}
+    </p>
+  </section>
+  {{- else }}
+  <h1 class="visually-hidden">Posts, page {{ .Paginator.PageNumber }}</h1>
+  {{- end }}
+  {{ partial "list" . }}
+</div>
+{{ end }}

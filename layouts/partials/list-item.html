@@ -1,0 +1,28 @@
+{{- /* One post in a list. Replaces the theme's card. */ -}}
+{{- with .Page }}
+<article class="entry">
+  <div class="entry-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2, 2006" }}</time>
+    {{- if and .Params.pinned $.PinnedPosts (in $.PinnedPosts .File.UniqueID) }}<span class="entry-pinned">Pinned</span>{{ end }}
+    {{- if .Draft }}<span class="entry-draft">Draft</span>{{ end }}
+  </div>
+  <div class="entry-body">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <div class="entry-summary">{{ partial "post/excerpt" . }}</div>
+    {{- with .GetTerms "categories" }}
+    <p class="entry-topics">
+      {{- range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+    </p>
+    {{- end }}
+  </div>
+  {{- if .Params.images }}
+  <img class="entry-image" src="{{ index .Params.images 0 | absURL }}" alt="" loading="lazy">
+  {{- else }}
+  {{- with partial "functions/thumbnail" . }}
+  {{- with .Fill "480x320 webp" }}
+  <img class="entry-image" src="{{ .RelPermalink }}" width="240" height="160" alt="" loading="lazy">
+  {{- end }}
+  {{- end }}
+  {{- end }}
+</article>
+{{- end }}

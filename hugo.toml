@@ -1,0 +1,139 @@
+# Site configuration. Theme options: https://hbs.razonyang.com/v1/en/docs/configuration/
+baseURL = "https://pramis.org/"
+title = "Pramis's Thoughts"
+copyright = "© 2025–{year} Pramis Subedi"
+languageCode = "en-us"
+defaultContentLanguage = "en"
+timeZone = "America/Chicago" # post dates and URLs use this zone
+enableRobotsTXT = true
+enableEmoji = true
+
+[module]
+  # The theme is committed under _vendor/, so building needs neither Go nor network access.
+  # See README.md, "Updating the theme".
+  [[module.imports]]
+    path = "github.com/razonyang/hugo-theme-bootstrap"
+
+[build]
+  writeStats = true # required: PurgeCSS reads hugo_stats.json to drop unused CSS
+
+# Single column everywhere. To give a page the theme's sidebar, set `sidebar: true` on it.
+[[cascade]]
+  [cascade.params]
+    sidebar = false
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  series = "series"
+
+[permalinks.page]
+  posts = "/:year/:month/:day/:slugorcontentbasename/" # same URLs as the old Jekyll site
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[outputFormats.JSON]
+  baseName = "feed" # preserve the old JSON feed alongside RSS
+
+[outputFormats.RSS]
+  baseName = "feed" # keeps the feed at /feed.xml, where existing subscribers expect it
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+[markup.highlight]
+  noClasses = false # required by the theme's syntax highlighting styles
+  lineNos = false
+
+# ---------------------------------------------------------------- Navigation
+
+[[menus.main]]
+  name = "Posts"
+  pageRef = "/posts"
+  weight = 10
+[[menus.main]]
+  name = "Archives"
+  pageRef = "/archives"
+  weight = 20
+[[menus.main]]
+  name = "Series"
+  pageRef = "/series"
+  weight = 30
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 40
+
+# To show the docs section once it has published pages, uncomment:
+# [[menus.main]]
+#   name = "Docs"
+#   pageRef = "/docs"
+#   weight = 15
+
+# ------------------------------------------------------------- Theme options
+
+[params]
+  description = "Thoughts on technology, software development, politics, and life."
+  mainSections = ["posts"] # sections listed on the home page, archives and feed
+  images = ["images/social-card.png"] # default preview when a link is shared
+  logo = false
+  brand = "Pramis's Thoughts"
+
+  color = "auto"        # light, dark or auto (follow the reader's system)
+  palette = "green"     # the accent; its shades are set in assets/main/scss/
+  palettes = []         # hides the palette picker
+
+  comment = false       # see README.md, "Comments and analytics"
+  countTaxonomyPosts = true
+  poweredBy = false     # the About page credits Hugo and the theme instead
+  breadcrumb = false
+  tocPosition = "content" # styles place it beside the post on wide screens
+  rss = "home"          # every RSS button links to the main feed
+  pinnedPostCount = 3
+  socialColor = false
+  titleSeparator = "·"
+
+  [params.topAppBar]
+    expandBreakpoint = "lg" # show the full menu from 992px up
+
+  [params.actionsPanel]
+    disabled = true
+
+  [params.post]
+    copyright = false
+    panel = false # no floating toolbar over the text
+    featuredImage = true
+
+  [params.codeBlock]
+    maxLines = 25 # longer code blocks start collapsed
+    lineNos = false
+
+  [params.search]
+    paginate = 10 # results per page
+    [params.search.fuse]
+      threshold = 0.1 # tolerates small typos; 0 = exact, 1 = match anything
+
+  [params.feeds]
+    content = true # full posts in the RSS feed, not just summaries
+
+  [params.pwa.manifest]
+    short_name = "Pramis"
+    theme_color = "#0a7d4f"
+    background_color = "#ffffff"
+
+  [params.author]
+    name = "Pramis Subedi"
+    email = "pramis@minsights.xyz"
+    # The intro on the home page, under the site description:
+    bio = "Crypto bro turned political staffer. Building Machiavelli Insights."
+
+  # Footer icons
+  [params.social]
+    email = "pramis@minsights.xyz"
+    github = "pramis"
+    linkedin = "pramis"
+    x = "pramis_xyz"

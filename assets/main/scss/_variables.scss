@@ -1,0 +1,17 @@
+// Overrides for Bootstrap and theme SCSS variables. Loaded before both.
+// Reference: https://hbs.razonyang.com/v1/en/docs/advanced/scss-variables/
+
+$font-family-sans-serif: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+// The accent. `palette = "green"` in hugo.toml selects it; dark mode's is in _custom.scss.
+$palette-green: #0a7d4f;
+
+$body-bg: #fff;
+$surface-bg: #fff;
+$surface-color: #16191a;
+$surface-color-secondary: #596165;
+
+$body-bg-dark: #101312;
+$surface-bg-dark: #101312;
+$surface-color-dark: #e9edeb;
+$surface-color-secondary-dark: #9ba5a0;
