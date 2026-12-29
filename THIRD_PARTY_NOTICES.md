@@ -1,7 +1,7 @@
 # Third-party notices
 
 - **Hugo Theme Bootstrap** (`_vendor/`, plus adapted files in `assets/` and the PostCSS config) and its starter template: MIT, below.
-- **EB Garamond** (`static/fonts/`, and the letterforms in the icon images): SIL Open Font License 1.1, see `static/fonts/OFL.txt`.
+- **Schibsted Grotesk** (`static/fonts/`, and the letterforms in the icon images): SIL Open Font License 1.1, see `static/fonts/OFL.txt`.
 - **X icon path** (`assets/icons/icons/faXTwitter.js`): Font Awesome Free, CC BY 4.0, https://fontawesome.com/license/free
 
 ## Hugo Theme Bootstrap

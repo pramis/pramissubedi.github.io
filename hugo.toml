@@ -17,6 +17,11 @@ enableEmoji = true
 [build]
   writeStats = true # required: PurgeCSS reads hugo_stats.json to drop unused CSS
 
+# Single column everywhere. To give a page the theme's sidebar, set `sidebar: true` on it.
+[[cascade]]
+  [cascade.params]
+    sidebar = false
+
 [pagination]
   pagerSize = 10
 
@@ -75,16 +80,18 @@ enableEmoji = true
   description = "Thoughts on technology, software development, politics, and life."
   mainSections = ["posts"] # sections listed on the home page, archives and feed
   images = ["images/social-card.png"] # default preview when a link is shared
-  logo = "images/logo.webp"
+  logo = false
   brand = "Pramis's Thoughts"
 
   color = "auto"        # light, dark or auto (follow the reader's system)
-  palette = "blue gray" # redefined as near-black in assets/main/scss/_variables.scss
+  palette = "green"     # the accent; its shades are set in assets/main/scss/
   palettes = []         # hides the palette picker
 
   comment = false       # see README.md, "Comments and analytics"
   countTaxonomyPosts = true
   poweredBy = false     # the About page credits Hugo and the theme instead
+  breadcrumb = false
+  tocPosition = "content" # styles place it beside the post on wide screens
   rss = "home"          # every RSS button links to the main feed
   pinnedPostCount = 3
   socialColor = false
@@ -93,11 +100,12 @@ enableEmoji = true
   [params.topAppBar]
     expandBreakpoint = "lg" # show the full menu from 992px up
 
-  [params.sidebar]
-    fixed = true # stays in view while scrolling
+  [params.actionsPanel]
+    disabled = true
 
   [params.post]
     copyright = false
+    panel = false # no floating toolbar over the text
     featuredImage = true
 
   [params.codeBlock]
@@ -114,19 +122,14 @@ enableEmoji = true
 
   [params.pwa.manifest]
     short_name = "Pramis"
-    theme_color = "#1f2328"
-    background_color = "#f6f8fa"
+    theme_color = "#0a7d4f"
+    background_color = "#ffffff"
 
   [params.author]
     name = "Pramis Subedi"
     email = "pramis@minsights.xyz"
-    avatar = "images/profile.webp"
+    # The intro on the home page, under the site description:
     bio = "Crypto bro turned political staffer. Building Machiavelli Insights."
-    [params.author.social]
-      email = "pramis@minsights.xyz"
-      github = "pramis"
-      linkedin = "pramis"
-      x = "pramis_xyz"
 
   # Footer icons
   [params.social]

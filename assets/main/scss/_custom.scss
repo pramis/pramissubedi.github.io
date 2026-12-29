@@ -1,106 +1,810 @@
-// Site styles. Loaded last, so rules here win over the theme.
-
-// ---------------------------------------------------------------- Typography
-// EB Garamond carries over from the previous site. License: static/fonts/OFL.txt
+// The site's design. Loaded last, so rules here win over the theme.
+//
+// Layout: one column with a rail on its left. The rail holds the site name in the
+// header, dates in lists, and the table of contents beside a post. Below 992px the
+// rail folds into the column.
 
 @font-face {
-  font-family: 'EB Garamond';
-  src: url('/fonts/eb-garamond-v9-latin-regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Schibsted Grotesk';
+  src: url('/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
 
-.navbar-brand,
-.post-title,
-.taxonomy-title,
-.profile-name,
-.post-content h1,
-.post-content h2,
-.post-content h3 {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-weight: 400;
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('/fonts/schibsted-grotesk-latin-wght-italic.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
 }
 
-.navbar-brand {
-  font-size: 1.4rem;
+// -------------------------------------------------------------------- Tokens
+
+:root {
+  --page-width: 62rem;
+  --rail: 11rem;
+  --gap: 2.5rem;
+  --radius: 0.625rem;
+  --text: #{$surface-color};
+  --muted: #{$surface-color-secondary};
+  --line: #e4e8e6;
+  --tint: #f3f6f4;
 }
 
-h1.post-title {
-  font-size: calc(1.6rem + 1.2vw);
-  line-height: 1.15;
+[data-bs-theme='dark'] {
+  --text: #{$surface-color-dark};
+  --muted: #{$surface-color-secondary-dark};
+  --line: #282e2b;
+  --tint: #1a1f1d;
 }
 
-h2.post-title {
-  font-size: 1.75rem !important; // the theme's .fs-4 utility is !important
+[data-palette][data-bs-theme='dark'] {
+  --#{$prefix}primary: #4fd49a;
+  --#{$prefix}primary-rgb: 79, 212, 154 !important;
+  --#{$prefix}primary-text: #4fd49a !important;
+  --#{$prefix}on-primary: #0c1a13;
+  --#{$prefix}on-primary-rgb: 12, 26, 19;
+  --#{$prefix}accent-bg: #4fd49a !important;
+  --#{$prefix}accent-color: #0c1a13 !important;
+  --#{$prefix}accent-border: #4fd49a !important;
 }
 
-.profile-name {
-  font-size: 1.4rem !important; // same, for .fs-lg
+// ---------------------------------------------------------------------- Page
+
+body {
+  -webkit-font-smoothing: antialiased;
 }
 
-.post-content {
-  font-size: 1.0625rem;
-  line-height: 1.7;
+::selection {
+  background: rgba(var(--#{$prefix}primary-rgb), 0.22);
+}
 
-  // The theme only colors links on hover, which hides them in running text.
-  p a,
-  li a:not(.btn) {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+:focus-visible {
+  outline: 2px solid var(--#{$prefix}primary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+header > .top-app-bar > .container,
+main.container,
+.footer.container {
+  max-width: var(--page-width);
+  padding-inline: 1.25rem;
+}
+
+main .container {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.content {
+  --#{$prefix}gutter-x: 0;
+}
+
+// The theme wraps everything in cards. Take the boxes away.
+.component,
+.card {
+  --#{$prefix}gutter-x: 0;
+
+  margin-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.card-header,
+.card-footer {
+  padding-inline: 0;
+  border-color: var(--line);
+}
+
+.card-body {
+  padding-inline: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+// -------------------------------------------------------------------- Header
+
+header.sticky-top {
+  margin-bottom: 0 !important;
+}
+
+.top-app-bar,
+[data-bs-theme='dark'] .top-app-bar {
+  --#{$prefix}navbar-color: var(--muted);
+  --#{$prefix}navbar-hover-color: var(--text);
+  --#{$prefix}navbar-active-color: var(--text);
+  --#{$prefix}navbar-brand-color: var(--text);
+  --#{$prefix}navbar-brand-hover-color: var(--text);
+  --#{$prefix}link-color: var(--muted);
+  --#{$prefix}link-hover-color: var(--text);
+
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  box-shadow: none !important;
+  color: var(--muted);
+
+  // On a pseudo-element: a filter on the bar itself would trap the slide-out menu in it.
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-color: rgba(var(--#{$prefix}body-bg-rgb), 0.86);
+    backdrop-filter: saturate(1.6) blur(14px);
+    content: '';
+  }
+
+  .offcanvas-lg {
+    --#{$prefix}offcanvas-bg: var(--#{$prefix}body-bg);
+    --#{$prefix}offcanvas-color: var(--text);
+  }
+
+  .nav-link {
+    font-weight: 500;
+
+    &.active::before {
+      content: none;
+    }
+  }
+
+  .btn-close {
+    filter: none; // the theme's is white, for its colored bar
+  }
+
+  .navbar-toggler {
+    color: var(--text);
   }
 }
 
-// ------------------------------------------------------------------ Tweaks
-
-// Highlighted code lines: the theme's pale yellow hides the light code text.
-.chroma .hl {
-  background-color: rgba(255, 255, 255, 0.14);
+[data-bs-theme='dark'] .top-app-bar .btn-close {
+  filter: invert(1);
 }
 
-// Search results: the fuzzy matcher highlights stray letters, so show plain text.
+.navbar-brand {
+  margin: 0 !important;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.search-bar .search-input {
+  border-color: transparent !important;
+  background-color: var(--tint) !important;
+  color: var(--text);
+  font-size: 0.9375rem;
+
+  &:focus {
+    border-color: var(--#{$prefix}primary) !important;
+    box-shadow: none;
+  }
+}
+
+.search-bar .btn-search {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: var(--muted) !important;
+
+  .svg-inline--fa {
+    font-size: 0.875rem;
+  }
+}
+
+.search-bar .search-shortcut {
+  margin-top: 0.5rem !important;
+
+  @include media-breakpoint-down(lg) {
+    display: none;
+  }
+
+  kbd {
+    padding: 0.1rem 0.4rem !important;
+    border-color: var(--line) !important;
+    background: var(--#{$prefix}body-bg) !important;
+    box-shadow: none !important;
+    color: var(--muted) !important;
+    font-size: 0.75rem;
+  }
+}
+
+.dropdown-menu {
+  --#{$prefix}dropdown-border-color: var(--line);
+  --#{$prefix}dropdown-border-radius: var(--radius);
+  --#{$prefix}dropdown-bg: var(--#{$prefix}body-bg);
+}
+
+// ---------------------------------------------------------------- Home, lists
+
+.intro {
+  padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2.5rem, 6vw, 4.5rem);
+
+  h1 {
+    max-width: 20ch;
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.25rem, 6.2vw, 4.25rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+  }
+
+  p {
+    max-width: 46rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1875rem;
+  }
+
+  a {
+    color: var(--#{$prefix}primary);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+.intro a,
+.page-title a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+
+    a::after { // makes the whole row clickable
+      position: absolute;
+      inset: 0;
+      content: '';
+    }
+  }
+
+  &:hover h2 a {
+    color: var(--#{$prefix}primary);
+  }
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  align-content: start;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.entry-pinned,
+.entry-draft {
+  color: var(--#{$prefix}primary);
+  font-weight: 500;
+}
+
+.entry-summary {
+  margin-top: 0.375rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    position: relative; // keep links in Markdown excerpts above the row link
+    text-decoration: underline;
+  }
+
+  div:has(> .btn-read-more) {
+    display: none; // the row is already a link
+  }
+}
+
+.entry-topics {
+  position: relative; // above the row's link
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  width: fit-content;
+  margin: 0.625rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.entry-topics a,
+.post-taxonomy {
+  color: var(--muted);
+
+  &:hover {
+    color: var(--#{$prefix}primary);
+  }
+}
+
+.entry-image {
+  width: 100%;
+  height: auto;
+  margin-top: 0.75rem;
+  border-radius: var(--radius);
+}
+
+// --------------------------------------------------------------------- Posts
+
+article.post {
+  padding-top: clamp(2rem, 6vw, 4.5rem);
+
+  > .card-header {
+    padding-block: 0 1rem;
+    border: 0;
+  }
+
+  > .card-body {
+    padding-top: 0;
+  }
+}
+
+h1.post-title {
+  margin: 0 !important;
+  font-size: clamp(2.125rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 0.9375rem;
+
+  > span {
+    margin: 0 !important;
+
+    &::after {
+      content: none !important;
+    }
+  }
+}
+
+.post-taxonomy {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  background: none !important;
+  clip-path: none;
+  font-size: inherit;
+  opacity: 1;
+
+  .svg-inline--fa {
+    display: none;
+  }
+}
+
+article.post .lead {
+  margin-bottom: 2.25rem !important;
+  color: var(--muted) !important;
+  font-size: 1.3125rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.post-featured-img {
+  border-radius: var(--radius);
+}
+
+.post-content {
+  color: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.7;
+
+  h2 {
+    font-size: 1.625rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  li::marker {
+    color: var(--muted);
+    font-variant-numeric: normal;
+  }
+
+  // The theme only marks links on hover, which hides them in running text.
+  p a,
+  li a:not(.btn) {
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--#{$prefix}primary-rgb), 0.4);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+
+    &:hover {
+      text-decoration-color: currentcolor;
+    }
+  }
+
+  a .fa-external-link-square-alt {
+    display: none;
+  }
+
+  img {
+    border-radius: var(--radius);
+  }
+
+  blockquote:not(.alert) {
+    border-left: 2px solid var(--#{$prefix}primary);
+    background: none;
+    color: var(--muted);
+  }
+
+  .alert {
+    border: 0;
+    border-radius: var(--radius);
+  }
+
+  hr {
+    border-color: var(--line);
+    opacity: 1;
+  }
+
+  table {
+    --#{$prefix}table-bg: transparent;
+
+    border-color: var(--line);
+    font-size: 1rem;
+  }
+
+  :not(pre) > code {
+    padding: 0.15em 0.35em;
+    border-radius: 0.3rem;
+    background: var(--tint);
+    color: inherit;
+    font-size: 0.875em;
+  }
+}
+
+.highlight-wrapper pre.chroma,
+.highlight pre {
+  border-radius: var(--radius);
+  background-color: #171b1a;
+}
+
+.chroma .hl {
+  background-color: rgba(255, 255, 255, 0.12); // the theme's yellow hides the text
+}
+
+/* stylelint-disable-next-line selector-id-pattern */
+#postTOC {
+  color: var(--muted) !important;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+
+  h2 {
+    margin-bottom: 0.625rem !important;
+    color: var(--text);
+    font-size: inherit;
+    letter-spacing: 0;
+  }
+
+  nav {
+    color: inherit !important;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+
+  a:hover,
+  a.active {
+    color: var(--#{$prefix}primary);
+  }
+
+  hr {
+    margin-block: 1.25rem;
+    border-color: var(--line);
+    opacity: 1;
+  }
+}
+
+.post-navs {
+  justify-content: space-between !important;
+  gap: 0.5rem 2rem;
+}
+
+.post-nav {
+  margin: 0;
+}
+
+// Related posts: a plain list instead of the theme's image carousel.
+.related-posts {
+  .slide {
+    padding: 0;
+  }
+
+  .slide,
+  .slide-inner > div {
+    padding-inline: 0 !important;
+  }
+
+  .slide-inner {
+    display: block;
+    overflow: visible;
+  }
+
+  .slide-inner > div {
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  .slide-control-left,
+  .slide-control-right,
+  .post-card > :not(.post-title, .post-meta) {
+    display: none !important;
+  }
+
+  .post-card {
+    align-items: baseline;
+    padding-inline: 0 !important;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding-block: 0.75rem !important;
+  }
+
+  .post-title {
+    font-weight: 500;
+  }
+}
+
+// ------------------------------------------- Archives, series, tags, search
+
+.archives {
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+.archive::before,
+.archive::after {
+  content: none;
+}
+
+.page-title {
+  padding-block: clamp(2rem, 6vw, 4.5rem) 1.75rem;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.125rem, 5vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+  }
+
+  p {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+
+  a {
+    color: var(--#{$prefix}primary);
+    font-weight: 500;
+  }
+}
+
+.archive,
+.taxonomy {
+  margin-bottom: 0;
+  padding-block: 0.5rem 1.5rem;
+
+  > .card-body {
+    padding-block: 0;
+  }
+}
+
+.archive-meta,
+.taxonomy-meta {
+  display: none;
+}
+
+.archives,
+.taxonomys {
+  .post-list {
+    margin: 0 !important;
+  }
+
+  .card-header {
+    padding-bottom: 0.25rem;
+    border: 0;
+  }
+
+  .card-footer {
+    border: 0;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin: 0 !important;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .post-title {
+    font-weight: 500;
+
+    &:hover {
+      color: var(--#{$prefix}primary);
+    }
+  }
+
+  .post-date {
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+}
+
+.search {
+  padding-top: clamp(1rem, 3vw, 2rem) !important;
+}
+
+.search-result-score-wrapper,
+.search-result .post-lang:empty {
+  display: none;
+}
+
+.search-result {
+  border-color: var(--line) !important;
+}
+
+// The fuzzy matcher highlights stray letters, so show plain text.
 .search-results [data-markjs] {
   color: inherit !important; // beats the .text-primary utility
 }
 
-// Related posts without a cover image: a plain tile instead of blurred "NO IMAGE" text.
-.post-card-default-img {
-  filter: none;
-  font-size: 0;
+// -------------------------------------------------------------------- Footer
+
+.footer {
+  margin-top: clamp(3rem, 8vw, 6rem) !important;
 }
 
-// ----------------------------------------------------------------- Dark mode
-// The accent is near-black, so dark mode needs a light one to stay readable.
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
 
-[data-palette='blue-gray'][data-bs-theme='dark'] {
-  --#{$prefix}primary: #dfe3e8;
-  --#{$prefix}primary-rgb: 223, 227, 232 !important;
-  --#{$prefix}primary-text: #dfe3e8 !important;
-  --#{$prefix}on-primary: #15181b;
-  --#{$prefix}on-primary-rgb: 21, 24, 27;
-  --#{$prefix}accent-bg: #dfe3e8 !important;
-  --#{$prefix}accent-color: #15181b !important;
-  --#{$prefix}accent-border: #dfe3e8 !important;
-  --#{$prefix}shadow-rgb: 0, 0, 0; // the theme's white shadows glow
-
-  .btn-primary,
-  .btn-outline-primary {
-    --#{$prefix}btn-border-color: #8b949e;
-    --#{$prefix}btn-hover-color: #15181b;
-    --#{$prefix}btn-hover-bg: #dfe3e8;
-    --#{$prefix}btn-hover-border-color: #dfe3e8;
-    --#{$prefix}btn-active-color: #15181b;
-    --#{$prefix}btn-active-bg: #dfe3e8;
-    --#{$prefix}btn-active-border-color: #dfe3e8;
+  .copyright {
+    color: var(--muted) !important;
   }
 
-  .btn-primary {
-    --#{$prefix}btn-color: #15181b;
-    --#{$prefix}btn-bg: #dfe3e8;
+  .copyright,
+  .social-links {
+    margin: 0 !important;
   }
 
-  .btn-outline-primary {
-    --#{$prefix}btn-color: #dfe3e8;
+  .social-links {
+    gap: 1.25rem;
+  }
+
+  .social-link {
+    margin: 0 !important;
+    color: var(--muted);
+
+    svg {
+      font-size: 1.125rem;
+    }
+
+    &:hover {
+      top: 0;
+      color: var(--#{$prefix}primary);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------- Wide
+
+@include media-breakpoint-up(lg) {
+  .navbar-brand {
+    flex: 0 0 calc(var(--rail) + var(--gap)) !important;
+  }
+
+  .top-app-bar .navbar-nav:last-of-type {
+    margin-left: 0.75rem !important;
+  }
+
+  .top-app-bar .navbar-nav:first-of-type .nav-item:first-child .nav-link {
+    padding-left: 0 !important;
+  }
+
+  .entry {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: var(--gap);
+
+    &:has(.entry-image) {
+      grid-template-columns: var(--rail) minmax(0, 1fr) 10rem;
+    }
+  }
+
+  .entry-meta {
+    padding-top: 0.4rem;
+  }
+
+  .entry-image {
+    margin-top: 0.25rem;
+  }
+
+  // Posts and page titles start where the header's menu does.
+  .content-posts > .container,
+  .page-title {
+    padding-left: calc(var(--rail) + var(--gap)) !important;
+  }
+
+  // Years and topic names sit in the rail, next to their posts.
+  .archive,
+  .taxonomy {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: var(--gap);
+
+    > .card-header {
+      padding-top: 0.5rem;
+
+      h2 {
+        margin: 0 !important;
+        font-size: 1.25rem !important;
+      }
+    }
+
+    > .card-footer {
+      grid-column: 2;
+    }
+  }
+
+  /* stylelint-disable-next-line selector-id-pattern */
+  .content-posts #postTOC {
+    position: sticky;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    top: 6rem;
+    float: left;
+    width: var(--rail);
+    margin-left: calc((var(--rail) + var(--gap)) * -1);
+
+    hr {
+      display: none;
+    }
+  }
+}
+
+// -------------------------------------------------------------------- Motion
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  a {
+    transition: color 0.12s;
   }
 }

@@ -1,0 +1,8 @@
+{{- /* The theme calls this at the top of every page. Breadcrumbs are off, so list pages
+       use the spot for their title, which the theme otherwise leaves out. */ -}}
+{{- if and .IsNode (not .IsHome) }}
+<header class="{{ if eq .Type "docs" }}visually-hidden{{ else }}page-title{{ end }}">
+  <h1>{{ .Title }}</h1>
+  {{- if not .Pages }}<p>Nothing here yet.</p>{{ end }}
+</header>
+{{- end }}

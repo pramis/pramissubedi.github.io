@@ -55,7 +55,6 @@ For reference pages with a side menu, use `npm run new:doc "Page title"`. Set `d
 | `hugo.toml`                      | Title, bio, social links, menu, theme options     |
 | `archetypes/`                    | Templates for new posts and docs pages            |
 | `assets/main/scss/_custom.scss`  | Site styles                                       |
-| `static/images/profile.webp`     | Sidebar picture; replace it with a square photo   |
 | `_vendor/`                       | The theme. Don't edit: updates overwrite it       |
 
 ## Deploy
@@ -70,18 +69,23 @@ To check a production build yourself, run `npm run build`. It fails on warnings 
 
 Everything that differs from the stock theme:
 
-| File                                  | Why                                                                                       |
-| ------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `assets/main/scss/_variables.scss`    | Near-black accent and darker dark mode                                                    |
-| `assets/main/scss/_custom.scss`       | EB Garamond headings, underlined links, dark mode contrast, small fixes                   |
-| `assets/icons/custom.js`              | Adds the lightbulb icon for `[!TIP]` callouts                                             |
-| `assets/icons/icons/faXTwitter.js`    | Fixes the theme's malformed X icon                                                        |
-| `assets/js/rss/index.ts`              | RSS buttons open the feed instead of a `feed:` link most browsers can't handle            |
-| `layouts/home.json`                  | Keeps the previous JSON feed at `/feed.json` alongside RSS at `/feed.xml` |
-| `layouts/partials/post/content.html` | Enables ScrollSpy only with a table of contents so footnotes work on short posts |
-| `content/archives/_content.gotmpl`    | Creates the yearly archive pages automatically                                            |
-| `scripts/new.mjs`                     | `npm run new`: turns a title into a folder name and draft                                 |
-| `postcss.config.js`, `purgecss.config.js` | Copied from the theme, because Hugo doesn't vendor the second one                     |
+| File                                      | Why                                                                                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `assets/main/scss/_variables.scss`        | Green accent, neutral grays and font family                                                                  |
+| `assets/main/scss/_custom.scss`           | The site's look: Schibsted Grotesk, single column with dates and contents on the left, plain lists instead of cards |
+| `layouts/index.html`                      | Home page: site description, bio, then posts                                                                        |
+| `layouts/404.html`                        | Plain "Page not found" page with a link to the archives                                                             |
+| `layouts/partials/list-item.html`         | One post in a list: date, title, excerpt, optional thumbnail and home page pin status                                                        |
+| `layouts/partials/breadcrumb.html`        | Prints the page title on list pages, in place of breadcrumbs                                                        |
+| `layouts/partials/footer/main.html`       | One-line footer with copyright and social links                                                                     |
+| `assets/icons/custom.js`                  | Adds the lightbulb icon for `[!TIP]` callouts                                                                       |
+| `assets/icons/icons/faXTwitter.js`        | Fixes the theme's malformed X icon                                                                                  |
+| `assets/js/rss/index.ts`                  | RSS buttons open the feed instead of a `feed:` link most browsers can't handle                                      |
+| `layouts/home.json`                       | Keeps the previous JSON feed at `/feed.json` alongside RSS at `/feed.xml`                                           |
+| `layouts/partials/post/content.html`      | Enables ScrollSpy only with a table of contents so footnotes work on short posts                                    |
+| `content/archives/_content.gotmpl`        | Creates the yearly archive pages automatically                                                                      |
+| `scripts/new.mjs`                         | `npm run new`: turns a title into a folder name and draft                                                           |
+| `postcss.config.js`, `purgecss.config.js` | Copied from the theme, because Hugo doesn't vendor the second one                                                   |
 
 To change any theme template, copy it from `_vendor/github.com/razonyang/hugo-theme-bootstrap/layouts/` to the same path under `layouts/` and edit the copy.
 
